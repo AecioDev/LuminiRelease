@@ -2,19 +2,29 @@
 
 Projeto Astro estático com as notas de versão do Lumini Hub. Responda sempre em português do Brasil.
 
+## Origem dos dados
+
+Tudo vem da pasta de planejamento do projeto lumini-hub (`C:\Projetos\lumini-hub\Documentos\Planejamento`, ou o caminho em `LUMINI_PLANEJAMENTO_PATH`):
+
+- `releases/Release_<versao>.md`: releases brutas, geradas no lumini-hub. O site as lê direto de lá (`src/releases-origem.ts`); o cabeçalho (título, versão, banco, tema, data) vira frontmatter automaticamente.
+- `BACKLOG.md`: alimenta a tela de Backlog, que **só existe em `npm run dev`** (nunca entra no build nem na Vercel).
+
+A pasta `novas/` não é mais usada (fica só como histórico). `Referencia/` é só consulta.
+
 ## Fluxo "nova release"
 
-Quando o usuário pedir para criar uma release a partir de um `.md` (caminho em `novas/` ou texto colado):
+A Vercel não enxerga a pasta de origem: ela publica só `src/content/releases/`. Por isso, ao receber uma release nova:
 
-1. Leia o `.md` inteiro. **Nunca** resuma, reescreva, traduza ou omita conteúdo. Se algo parecer errado ou duplicado, avise no final em vez de corrigir.
-2. Crie `src/content/releases/<versao>.md`. Extraia do cabeçalho do arquivo bruto (título "Release X", "Versão do sistema", "Versão do banco de dados", "Tema da versão", "Documento gerado em") os campos `versao`, `banco`, `data` e `tema` do frontmatter, e remova essas linhas do corpo. O restante do texto permanece igual.
-3. Ajuste só a forma, seguindo as convenções do README: títulos `## N.`, `### N.M`, subtítulos em `####`, notas "Pendente:/Atenção:" em citação `>`. Mantenha ✅ ⚠️ ⏳ como estão.
-4. Rode `npm run build`. Se falhar, corrija o arquivo da release (não o layout) e rode de novo.
-5. Termine com um resumo curto: versão criada, quantidade de seções e itens, o que foi ajustado na forma e qualquer dúvida de conteúdo.
+1. Confirme que `releases/Release_<versao>.md` existe na origem. Leia o arquivo inteiro. **Nunca** resuma, reescreva, traduza ou omita conteúdo. Se algo parecer errado ou duplicado, avise no final em vez de corrigir (o ajuste é feito na origem, no lumini-hub).
+2. Rode `npm run sincronizar`: converte as releases da origem para `src/content/releases/<versao>.md` (frontmatter `versao`, `banco`, `data`, `tema` + corpo igual ao bruto). Só cria/atualiza o que mudou.
+3. Se o script reclamar do cabeçalho (falta versão, banco, tema ou data), a correção é no `.md` de origem. O corpo deve seguir as convenções do README (`## N.`, `### N.M`, `####`, notas `>`, ✅ ⚠️ ⏳).
+4. Rode `npm run build`. Se falhar, corrija o problema na origem (não no layout) e repita.
+5. Termine com um resumo curto: versão criada, quantidade de seções e itens, e qualquer dúvida de conteúdo.
 
 ## Regras
 
 - Não altere `ReleaseLayout.astro`, `release.css` nem o plugin ao criar uma release. Mudanças de design só se o usuário pedir.
-- Não faça commit, push ou deploy sem pedido.
+- Não faça commit, push ou deploy sem pedido. `src/content/releases/` precisa estar atualizado e commitado para o site publicado refletir a release.
 - Datas no site: dd/mm/aaaa. Versão sempre como string.
-- A pasta `referencia/` é só consulta.
+- Não crie rotas do Backlog fora do modo dev (`import.meta.env.DEV`).
+- Os arquivos em `src/content/releases/` são gerados por `npm run sincronizar`; evite editá-los à mão.
