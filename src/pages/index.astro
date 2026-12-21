@@ -6,6 +6,9 @@ import { formatarData, ordenarReleases, temaHtml, url } from '../utils';
 const releases = ordenarReleases(await getCollection('releases'));
 ---
 <ReleaseLayout titulo="Lumini Hub Releases" indice>
+  <p style="padding-block: 24px 0; text-align: right">
+    <a href={url('wiki')}>Manual do Usuário (Wiki) &rarr;</a>
+  </p>
   {import.meta.env.DEV && (
     <p style="padding-block: 24px 0; text-align: right">
       <a href={url('backlog')}>Backlog (somente local) &rarr;</a>

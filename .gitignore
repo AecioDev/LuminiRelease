@@ -4,3 +4,7 @@ dist/
 
 Referencia/
 novas/
+
+.env
+.env.local
+.agent-browser/

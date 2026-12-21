@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import WikiLayout from '../../layouts/WikiLayout.astro';
+import { url } from '../../utils';
+
+const modulos = (await getCollection('wiki')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+<WikiLayout
+  titulo="Manual do Usuário"
+  resumo="Guia de uso do Lumini Hub, módulo a módulo: o que cada tela faz e como usá-la."
+>
+  <ul class="wiki-cards">
+    {modulos.map((m, i) => (
+      <li>
+        <a class="wiki-card" href={url(`wiki/${m.id}/`)}>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <strong>{m.data.titulo}</strong>
+          <span>{m.data.resumo}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</WikiLayout>

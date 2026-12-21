@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import WikiLayout from '../../layouts/WikiLayout.astro';
+
+export async function getStaticPaths() {
+  const modulos = await getCollection('wiki');
+  return modulos.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { titulo, resumo, atualizado, versao } = entry.data;
+---
+<WikiLayout titulo={titulo} atual={entry.id} resumo={resumo} atualizado={atualizado} versao={versao} headings={headings}>
+  <article class="wiki-prose">
+    <Content />
+  </article>
+</WikiLayout>

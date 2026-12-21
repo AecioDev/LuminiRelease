@@ -22,4 +22,22 @@ const releases = defineCollection({
   }),
 });
 
-export const collections = { releases };
+// Wiki / Manual do Usuário: um .md por módulo. O endereço é o nome do arquivo sem o número
+// de ordenação (01-configuracao.md → /wiki/configuracao/).
+const wiki = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/wiki',
+    generateId: ({ entry }) => entry.replace(/\.md$/, '').replace(/^\d+-/, ''),
+  }),
+  schema: z.object({
+    titulo: z.string().min(1),
+    ordem: z.number(),
+    resumo: z.string().min(1),
+    // Data e versão do Lumini Hub em que o módulo foi conferido pela última vez.
+    atualizado: z.coerce.date().optional(),
+    versao: z.string().optional(),
+  }),
+});
+
+export const collections = { releases, wiki };

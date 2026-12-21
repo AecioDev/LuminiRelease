@@ -1,0 +1,54 @@
+/* Wiki / Manual do Usuário: reaproveita as variáveis e a capa de release.css. */
+.wiki-wrap { max-width: 1180px; }
+.wiki-updated { font-size: 14px; color: var(--hero-muted); }
+
+.wiki-shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; padding-block: 40px 24px; align-items: start; }
+
+/* menu lateral */
+.wiki-nav { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+.wiki-nav-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 10px; }
+.wiki-nav-box summary { cursor: pointer; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0 8px 8px; list-style: none; }
+.wiki-nav-box summary::-webkit-details-marker { display: none; }
+.wiki-nav ul { list-style: none; margin: 0; padding: 0; }
+.wiki-nav a { display: block; padding: 8px 10px; border-radius: 9px; color: var(--fg); text-decoration: none; font-weight: 500; font-size: 15px; line-height: 1.3; }
+.wiki-nav a:hover, .wiki-nav a:focus-visible { background: var(--accent-soft); }
+.wiki-nav a.atual { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.wiki-nav .wiki-sub { margin: 2px 0 6px 12px; padding-left: 8px; border-left: 2px solid var(--line); }
+.wiki-nav .wiki-sub a { font-size: 13.5px; font-weight: 400; color: var(--muted); padding: 5px 8px; }
+.wiki-nav .wiki-sub a:hover { color: var(--accent); }
+
+/* conteúdo */
+.wiki-main { min-width: 0; padding-block: 0 56px; }
+.wiki-prose { font-size: 17px; line-height: 1.7; }
+.wiki-prose > * + * { margin-top: 16px; }
+.wiki-prose > :first-child { margin-top: 0; padding-top: 0; }
+.wiki-prose h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-top: 44px; padding-top: 8px; scroll-margin-top: 16px; }
+.wiki-prose h3 { font-size: 20px; font-weight: 700; margin-top: 28px; scroll-margin-top: 16px; }
+.wiki-prose a { color: var(--accent); }
+.wiki-prose ul, .wiki-prose ol { padding-left: 1.4em; }
+.wiki-prose li + li { margin-top: 6px; }
+.wiki-prose blockquote { margin-left: 0; padding: 12px 18px; background: var(--warn-soft); color: var(--warn); border-radius: 12px; border: 1px solid var(--line); }
+.wiki-prose blockquote > * + * { margin-top: 8px; }
+.wiki-prose pre { background: var(--code-bg); padding: 14px 16px; border-radius: 12px; overflow-x: auto; }
+.wiki-prose pre code { background: none; padding: 0; }
+.wiki-prose img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 18px rgba(18, 33, 47, 0.08); margin-block: 8px; }
+.wiki-prose table { border-collapse: collapse; width: 100%; font-size: 15px; display: block; overflow-x: auto; }
+.wiki-prose th, .wiki-prose td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+.wiki-prose th { background: var(--surface); }
+.wiki-prose hr { border: 0; border-top: 1px solid var(--line); margin-block: 32px; }
+
+/* cartões da página inicial */
+.wiki-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.wiki-card { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--fg); text-decoration: none; }
+.wiki-card:hover, .wiki-card:focus-visible { border-color: var(--accent); }
+.wiki-card .n { font-family: var(--font-mono); font-size: 13px; color: var(--accent); font-weight: 500; }
+.wiki-card strong { font-size: 19px; }
+.wiki-card span:last-child { color: var(--muted); font-size: 15px; }
+
+@media (max-width: 860px) {
+  .wiki-shell { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 24px 16px; }
+  .wiki-nav { position: static; max-height: none; }
+  .wiki-nav-box summary { padding-bottom: 0; }
+  .wiki-nav-box[open] summary { padding-bottom: 8px; }
+  .wiki-prose h2 { font-size: 24px; }
+}

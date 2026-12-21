@@ -266,6 +266,8 @@ function separarEtiquetaDoTexto(celula) {
 
 export default function rehypeRelease() {
   return (tree, file) => {
+    // A Wiki (src/content/wiki) é Markdown comum: não recebe o tratamento das notas de versão.
+    if (/[\\/]content[\\/]wiki[\\/]/.test(String(file.path ?? ''))) return;
     const nos = tree.children.filter((n) => !vazio(n) && !(n.type === 'element' && n.tagName === 'hr'));
     const usados = new Set();
     const secoes = [];

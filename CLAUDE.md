@@ -28,3 +28,9 @@ A Vercel não enxerga a pasta de origem: ela publica só `src/content/releases/`
 - Datas no site: dd/mm/aaaa. Versão sempre como string.
 - Não crie rotas do Backlog fora do modo dev (`import.meta.env.DEV`).
 - Os arquivos em `src/content/releases/` são gerados por `npm run sincronizar`; evite editá-los à mão.
+
+## Wiki
+
+- A Wiki (`src/content/wiki`, rota `/wiki`) é pública: nada de dados reais de clientes nos textos ou prints.
+- Após uma release, siga a skill `wiki-update`. O plugin `rehype-release` ignora a Wiki; não o altere para ela.
+- Credenciais da homologação só em `.env.local` (ignorado pelo git).

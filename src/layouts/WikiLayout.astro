@@ -1,0 +1,117 @@
+---
+import '../styles/release.css';
+import '../styles/wiki.css';
+import { getCollection } from 'astro:content';
+import { formatarData, url } from '../utils';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  titulo: string;
+  /** Slug do módulo aberto (vazio na página inicial da Wiki). */
+  atual?: string;
+  resumo?: string;
+  atualizado?: Date;
+  versao?: string;
+  headings?: Heading[];
+}
+
+const { titulo, atual = '', resumo = '', atualizado, versao, headings = [] } = Astro.props;
+const modulos = (await getCollection('wiki')).sort((a, b) => a.data.ordem - b.data.ordem);
+const indice = modulos.findIndex((m) => m.id === atual);
+const anterior = indice > 0 ? modulos[indice - 1] : undefined;
+const proximo = indice >= 0 ? modulos[indice + 1] : undefined;
+const subitens = headings.filter((h) => h.depth === 2);
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo} · Manual do Lumini Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <header class="hero short">
+      <div class="wrap wiki-wrap">
+        <a class="back" href={url()}>&larr; Notas de versão</a>
+        <p class="eyebrow">Lumini Hub · Manual do Usuário</p>
+        <h1>{titulo}</h1>
+        {resumo && <p class="lede">{resumo}</p>}
+        {atualizado && (
+          <p class="wiki-updated">
+            Conferido em {formatarData(atualizado)}{versao ? ` · versão ${versao}` : ''}
+          </p>
+        )}
+      </div>
+    </header>
+
+    <div class="wrap wiki-wrap wiki-shell">
+      <aside class="wiki-nav">
+        <details class="wiki-nav-box" open>
+          <summary>Módulos</summary>
+          <nav aria-label="Módulos do manual">
+            <a class={`wiki-nav-home${atual === '' ? ' atual' : ''}`} href={url('wiki/')}>Início</a>
+            <ul>
+              {modulos.map((m) => (
+                <li>
+                  <a class={m.id === atual ? 'atual' : ''} href={url(`wiki/${m.id}/`)} aria-current={m.id === atual ? 'page' : undefined}>
+                    {m.data.titulo}
+                  </a>
+                  {m.id === atual && subitens.length > 0 && (
+                    <ul class="wiki-sub">
+                      {subitens.map((h) => (
+                        <li><a href={`#${h.slug}`}>{h.text}</a></li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </details>
+      </aside>
+
+      <main class="wiki-main">
+        <slot />
+        {atual && (
+          <nav class="pager" aria-label="Navegação entre módulos">
+            {anterior ? (
+              <a class="prev" href={url(`wiki/${anterior.id}/`)} rel="prev">
+                <small>&larr; Anterior</small><strong>{anterior.data.titulo}</strong>
+              </a>
+            ) : <span />}
+            <a class="all" href={url('wiki/')}>Todos os módulos</a>
+            {proximo ? (
+              <a class="next" href={url(`wiki/${proximo.id}/`)} rel="next">
+                <small>Próximo &rarr;</small><strong>{proximo.data.titulo}</strong>
+              </a>
+            ) : <span />}
+          </nav>
+        )}
+      </main>
+    </div>
+
+    <footer>
+      <div class="wrap">
+        Lumini Hub · Manual do Usuário
+        <p class="dev">Desenvolvedor Responsável - Aécio Espinoza Miranda</p>
+      </div>
+    </footer>
+    <script is:inline>
+      // No celular o menu começa recolhido.
+      if (window.matchMedia('(max-width: 860px)').matches) {
+        document.querySelector('.wiki-nav-box')?.removeAttribute('open');
+      }
+    </script>
+  </body>
+</html>
