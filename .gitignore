@@ -8,3 +8,4 @@ novas/
 .env
 .env.local
 .agent-browser/
+.claude/settings.local.json

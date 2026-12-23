@@ -32,5 +32,6 @@ A Vercel não enxerga a pasta de origem: ela publica só `src/content/releases/`
 ## Wiki
 
 - A Wiki (`src/content/wiki`, rota `/wiki`) é pública: nada de dados reais de clientes nos textos ou prints.
+- Skills do projeto ficam em `.claude/skills/`. O `agent-browser` é dependência do projeto: chame sempre com `npx agent-browser`.
 - Após uma release, siga a skill `wiki-update`. O plugin `rehype-release` ignora a Wiki; não o altere para ela.
 - Credenciais da homologação só em `.env.local` (ignorado pelo git).

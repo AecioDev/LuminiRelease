@@ -14,5 +14,8 @@
     "@astrojs/markdown-remark": "^7.3.2",
     "astro": "^7.3.8",
     "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "agent-browser": "0.45.1"
   }
 }

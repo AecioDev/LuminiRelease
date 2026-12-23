@@ -2,11 +2,9 @@
 titulo: "Usuários, perfis e permissões"
 ordem: 3
 resumo: "Cadastrar usuários, enviar convites e controlar o que cada pessoa pode fazer."
-atualizado: 2026-11-02
+atualizado: 2026-12-23
 versao: "2026.5.6.0"
 ---
-
-<!-- PRINT: usuarios-lista.png, usuario-novo.png, usuario-permissoes.png, perfis-lista.png -->
 
 ## Cadastrar um usuário
 
@@ -16,9 +14,11 @@ versao: "2026.5.6.0"
 4. Escolha como o usuário vai receber o acesso (veja abaixo).
 5. Salve.
 
+![Cadastro de um novo usuário, com o convite por e-mail ligado](/wiki-images/usuarios-e-perfis/usuario-novo.png)
+
 ### Convite por e-mail
 
-A chave **Enviar convite por e-mail** vem ligada. O usuário recebe um link, válido por **7 dias**, para criar a própria senha. Na lista de Usuários existe a ação **Reenviar convite**, com confirmação.
+A chave **Enviar convite por e-mail** vem ligada. O usuário recebe um link, válido por **7 dias**, para criar a própria senha. Na lista de Usuários existe a ação **Reenviar convite**, com confirmação. Ela só aparece enquanto o usuário ainda não entrou no sistema, e o link anterior deixa de valer.
 
 ### Senha inicial
 
@@ -30,12 +30,18 @@ Com a chave desligada, você informa a **senha inicial**. O usuário recebe por 
 
 Cada usuário tem um **perfil**, e o perfil reúne um conjunto de permissões. Em **Perfis e Permissões** você vê os perfis, o catálogo de permissões e filtra por módulo.
 
+![Lista de perfis em Perfis e Permissões](/wiki-images/usuarios-e-perfis/perfis-lista.png)
+
 As permissões seguem sempre a ordem **ver, criar, editar, excluir** e aparecem com a descrição completa (por exemplo, "Excluir empresas"). Na edição do usuário, o painel de permissões mostra o que ele pode fazer, e é possível dar permissões individuais além das do perfil.
+
+![Aba Permissões do cadastro de usuário](/wiki-images/usuarios-e-perfis/usuario-permissoes.png)
 
 O perfil **ADMIN** tem acesso a tudo, exceto às telas exclusivas de desenvolvimento.
 
 ## Ações nas listas
 
-- **Ver, editar e excluir** ficam na própria linha (no celular, no menu do cartão).
+![Lista de usuários do sistema, com as ações em cada linha](/wiki-images/usuarios-e-perfis/usuarios-lista.png)
+
+- As ações ficam na própria linha (no celular, no menu do cartão). Em **Usuários**, são ver detalhes e editar; em **Perfis**, editar e excluir.
 - As ações com confirmação, como Excluir e Reenviar convite, mostram o nome do registro ao passar o mouse.
-- A coluna **ID** aparece em Usuários e em Perfis.
+- A coluna **ID** aparece em Usuários, Perfis e Empresas.

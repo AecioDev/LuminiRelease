@@ -85,4 +85,4 @@ Os símbolos ficam no `.md`; o plugin os troca por etiquetas com texto.
 
 Rota `/wiki` (pública). Um `.md` por módulo em `src/content/wiki/` (`NN-nome.md`; frontmatter `titulo`, `ordem`, `resumo`, `atualizado`, `versao`). O menu lateral e o índice são gerados sozinhos a partir desses arquivos. Prints em `public/wiki-images/<modulo>/`, referenciados como `/wiki-images/<modulo>/<nome>.png`.
 
-Após cada release, use a skill `wiki-update` (`.agents/skills/wiki-update`): ela navega na homologação com o `agent-browser`, captura os prints e atualiza só os módulos afetados. Credenciais em `.env.local` (modelo em `.env.example`), nunca no repositório. A Wiki é pública: só dados fictícios nos prints.
+Após cada release, use a skill `wiki-update` (`.claude/skills/wiki-update`): ela navega na homologação com o `agent-browser`, captura os prints e atualiza só os módulos afetados. Credenciais em `.env.local` (modelo em `.env.example`), nunca no repositório. A Wiki é pública: só dados fictícios nos prints.
