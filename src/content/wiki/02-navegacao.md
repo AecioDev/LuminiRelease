@@ -1,14 +1,14 @@
 ---
 titulo: "Navegação e listas"
 ordem: 2
-resumo: "Menu lateral, favoritos, barra de status, busca, filtros e uso no celular."
-atualizado: 2026-12-23
-versao: "2026.5.6.0"
+resumo: "Menu lateral, favoritos, avisos, teclado, busca, filtros e uso no celular."
+atualizado: 2026-12-27
+versao: "2026.6.7.0"
 ---
 
 ## Layout da tela
 
-- **Menu lateral:** o logo fica no topo e a empresa ativa no pé. Ele mostra só as telas que o seu perfil pode ver.
+- **Menu lateral:** o logo fica no topo e a empresa ativa no pé. Ele mostra só as telas que o seu perfil pode ver. Clique no **logo** para voltar à tela inicial.
 - **Faixa do caminho (breadcrumb):** logo abaixo do cabeçalho, indica onde você está.
 - **Cabeçalho da página:** traz o título, a descrição e os botões de ação (como Novo e Voltar). Ele fica fixo no topo enquanto você rola a tela.
 - **Tema claro e escuro:** as cores seguem o tema escolhido. O menu recolhido é lembrado quando você recarrega a página.
@@ -27,22 +27,39 @@ Você pode ter até **5 favoritos**. Ao marcar o sexto, o sistema avisa e pede p
 
 ![Cabeçalho com cinco telas favoritas centralizadas](/wiki-images/navegacao/favoritos-cabecalho.png)
 
-Em telas médias, o cabeçalho mostra só o ícone (o nome aparece ao parar o mouse). Em telas estreitas, os favoritos ficam no topo da gaveta do menu.
+Em telas médias, o cabeçalho mostra só o ícone (o nome aparece ao parar o mouse). Em telas estreitas, os favoritos ficam num bloco próprio, no topo da gaveta do menu, com a tela atual destacada.
+
+![Menu no celular, com o bloco Favoritos no topo e a tela Clientes destacada](/wiki-images/navegacao/menu-celular.png)
 
 ## Barra de status
 
-No rodapé, uma barra mostra a **versão do sistema** e a **versão do banco de dados** (por exemplo, "Versão 2026.5.6.0 - BD v5"). Clique na versão para abrir as notas dessa release.
+No rodapé, uma barra mostra a **versão do sistema** e a **versão do banco de dados** (por exemplo, "Versão 2026.6.7.0 - BD v6"). Clique na versão para abrir as notas dessa release.
 
 Também aparecem o nome da empresa ativa e uma etiqueta do ambiente (Desenvolvimento, Teste ou Produção). Se o banco estiver atrás do que o sistema exige, um aviso aparece ao lado da versão: avise a equipe técnica.
 
 ![Barra de status com a versão do sistema, a versão do banco, a empresa ativa e a etiqueta Teste](/wiki-images/navegacao/barra-status.png)
+
+## Teclado nos formulários
+
+Dá para preencher um cadastro inteiro sem usar o mouse:
+
+- **Enter** vai para o próximo campo e, no último, para o botão Salvar.
+- **Ctrl + Enter** salva, de qualquer campo.
+
+Em campos de texto longo, como Observação, o Enter continua pulando linha. No computador, a barra de status lembra esses atalhos enquanto um formulário está aberto.
+
+## Avisos
+
+Os avisos aparecem no canto superior direito, com uma cor para cada tipo: **Sucesso**, **Erro**, **Atenção** e **Informação**. Quando falta algo num formulário, os campos com problema também ficam destacados, com a explicação logo abaixo.
+
+![Aviso de erro no canto da tela e campos destacados num formulário](/wiki-images/navegacao/aviso-erro.png)
 
 ## Listas, busca e filtros
 
 As telas de lista seguem o mesmo padrão:
 
 - **Busca** no canto esquerdo: pesquisa em **todas as páginas**, não só na que está aberta.
-- **Filtros:** o botão abre uma gaveta lateral e mostra quantos filtros estão ativos. Em Usuários, filtra por Perfil e Status; em Permissões, por Módulo.
+- **Filtros:** o botão abre uma gaveta lateral e mostra quantos filtros estão ativos. Em Usuários, filtra por Perfil e Status; em Clientes e Fornecedores, por Tipo de pessoa e Status; em Permissões, por Módulo.
 - **Botão de criar** no canto direito.
 - **Rodapé da lista:** total de registros e paginação.
 
@@ -50,7 +67,7 @@ As telas de lista seguem o mesmo padrão:
 
 ## Usando no celular
 
-- As listas de **Usuários**, **Empresas** e **Perfis e Permissões** viram **cartões**, um por registro, com o nome em destaque.
+- As listas de **Usuários**, **Empresas**, **Perfis e Permissões**, **Clientes** e **Fornecedores** viram **cartões**, um por registro, com o nome em destaque.
 - As ações (ver, editar, excluir) ficam num menu no canto do cartão. Excluir sempre pede confirmação.
 - O menu lateral vira uma gaveta, aberta pelo botão do cabeçalho.
 - Os rótulos dos campos ficam sempre acima deles, e os botões das tabelas são maiores para o toque.

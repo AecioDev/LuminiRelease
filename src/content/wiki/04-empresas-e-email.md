@@ -1,9 +1,9 @@
 ---
 titulo: "Empresas e e-mail do sistema"
 ordem: 4
-resumo: "Cadastro de empresas e configuração do servidor que envia os e-mails."
-atualizado: 2026-12-23
-versao: "2026.5.6.0"
+resumo: "Cadastro de empresas, certificado digital e configuração do envio de e-mails."
+atualizado: 2026-12-27
+versao: "2026.6.7.0"
 ---
 
 ## Empresas
@@ -13,6 +13,24 @@ Em **Empresas** ficam as empresas do sistema. No computador, as empresas vincula
 ![Lista de empresas](/wiki-images/empresas-e-email/empresas-lista.png)
 
 O mesmo usuário pode ter acesso a mais de uma empresa e troca entre elas pelo menu lateral (veja *Primeiros passos*).
+
+### CNPJ
+
+O CNPJ é obrigatório na Matriz e opcional nas empresas vinculadas. O sistema aceita o formato só de números e o **CNPJ com letras**, o novo formato da Receita, e confere se ele é válido. Se o CNPJ já estiver em uso, o aviso aparece no próprio campo.
+
+> **Atenção:** uma empresa antiga com CNPJ inválido continua funcionando, mas só pode ser salva de novo depois que o CNPJ for corrigido.
+
+## Certificado digital A1
+
+O certificado é enviado na edição da empresa, na aba **Configuração Fiscal**:
+
+1. Na primeira vez, preencha os dados fiscais e clique em **Criar Configuração Fiscal**. O envio do certificado só é liberado depois disso.
+2. Clique em **Enviar Certificado** e escolha o arquivo (**.pfx** ou **.p12**).
+3. Digite a **senha do certificado** e clique em **Confirmar Envio**.
+
+![Aba Configuração Fiscal da empresa, com a área Certificado Digital A1](/wiki-images/empresas-e-email/empresa-fiscal.png)
+
+Depois do envio, a tela mostra o titular, o documento e a validade, e avisa quando faltam 30 dias ou menos para vencer. Se o documento do certificado for diferente do CNPJ da empresa, aparece um alerta. Senha incorreta e arquivo inválido têm mensagens separadas.
 
 ## E-mail do sistema
 
