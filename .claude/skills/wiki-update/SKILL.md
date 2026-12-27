@@ -24,7 +24,7 @@ Antes de qualquer comando do agent-browser, leia o guia da versão instalada: `n
 
 ## Roteiro
 
-1. **Descobrir o que mudou.** Leia `src/content/releases/<versao>.md` (seção "2. Novidades" e "3. Correções") e liste os módulos/telas afetados. Mapeie para os arquivos de `src/content/wiki/`. Se for um módulo novo, crie `NN-nome.md` com o frontmatter (`titulo`, `ordem`, `resumo`, `atualizado`, `versao`).
+1. **Descobrir o que mudou.** Leia `src/content/releases/<versao>.md` (seções "Novidades" e "Correções") e liste os módulos/telas afetados. Mapeie para os arquivos de `src/content/wiki/`. Se for um módulo novo, crie `NN-nome.md` com o frontmatter (`titulo`, `ordem`, `resumo`, `atualizado`, `versao`).
 2. **Abrir a homologação** com uma sessão nomeada: `npx agent-browser --session wiki open <URL>/login`, `snapshot -i`, com janela visível (`--headed`). Peça ao usuário para fazer o login nessa janela; o agente não digita a senha.
 3. **Percorrer só as telas afetadas.** Janela de 1366×768 (`npx agent-browser set viewport 1366 768`); para o trecho de celular, 390×844.
 4. **Capturar** com `npx agent-browser screenshot public/wiki-images/<modulo>/<nome>.png`. Nome estável em minúsculas e com hífens: o print novo **substitui** o antigo (o git mostra a diferença). Os nomes previstos estão no comentário `# PRINTS PENDENTES: ...` do frontmatter de cada `.md` (não use comentário HTML no corpo: ele vai para a página publicada).

@@ -23,7 +23,7 @@ const releases = ordenarReleases(await getCollection('releases'));
             {i === 0 && <span class="badge">Última versão</span>}
           </span>
           <span class="info-line">
-            {formatarData(r.data.data)} · banco de dados versão {r.data.banco}
+            {formatarData(r.data.data)}
           </span>
           <span class="tema" set:html={temaHtml(r.data.tema)} />
         </a>

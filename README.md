@@ -40,7 +40,7 @@ src/
 
 ## Como adicionar uma release
 
-1. Gere `Release_<versao>.md` na pasta `releases/` do planejamento do lumini-hub (origem). O cabeçalho do arquivo (título, versão do sistema/banco, tema, "Documento gerado em") vira o frontmatter.
+1. Gere `Release_<versao>.md` na pasta `releases/` do planejamento do lumini-hub (origem). O cabeçalho do arquivo (título, versão do sistema, tema, "Documento gerado em") vira o frontmatter.
 2. Rode `npm run sincronizar` para copiar para `src/content/releases/`.
 3. Rode `npm run build` para conferir e faça o commit de `src/content/releases/`: **sem isso a Vercel não publica a release nova**, pois ela não tem acesso à pasta de origem.
 
@@ -51,7 +51,6 @@ A pasta de origem é `C:\Projetos\lumini-hub\Documentos\Planejamento`; use a var
 ```yaml
 ---
 versao: "5.2026.10.11"   # texto entre aspas; também é o endereço da página
-banco: 32                # número: versão do banco de dados
 data: 2026-10-14         # AAAA-MM-DD (aparece como dd/mm/aaaa)
 tema: "Fluxo de venda com **Doca** ..."   # subtítulo da capa; aceita **negrito**
 ---

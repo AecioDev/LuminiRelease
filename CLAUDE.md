@@ -6,7 +6,7 @@ Projeto Astro estático com as notas de versão do Lumini Hub. Responda sempre e
 
 Tudo vem da pasta de planejamento do projeto lumini-hub (`C:\Projetos\lumini-hub\Documentos\Planejamento`, ou o caminho em `LUMINI_PLANEJAMENTO_PATH`):
 
-- `releases/Release_<versao>.md`: releases brutas, geradas no lumini-hub. O site as lê direto de lá (`src/releases-origem.ts`); o cabeçalho (título, versão, banco, tema, data) vira frontmatter automaticamente.
+- `releases/Release_<versao>.md`: releases brutas, geradas no lumini-hub. O site as lê direto de lá (`src/releases-origem.ts`); o cabeçalho (título, versão, tema, data) vira frontmatter automaticamente.
 - `BACKLOG.md`: alimenta a tela de Backlog, que **só existe em `npm run dev`** (nunca entra no build nem na Vercel).
 
 A pasta `novas/` não é mais usada (fica só como histórico). `Referencia/` é só consulta.
@@ -16,8 +16,8 @@ A pasta `novas/` não é mais usada (fica só como histórico). `Referencia/` é
 A Vercel não enxerga a pasta de origem: ela publica só `src/content/releases/`. Por isso, ao receber uma release nova:
 
 1. Confirme que `releases/Release_<versao>.md` existe na origem. Leia o arquivo inteiro. **Nunca** resuma, reescreva, traduza ou omita conteúdo. Se algo parecer errado ou duplicado, avise no final em vez de corrigir (o ajuste é feito na origem, no lumini-hub).
-2. Rode `npm run sincronizar`: converte as releases da origem para `src/content/releases/<versao>.md` (frontmatter `versao`, `banco`, `data`, `tema` + corpo igual ao bruto). Só cria/atualiza o que mudou.
-3. Se o script reclamar do cabeçalho (falta versão, banco, tema ou data), a correção é no `.md` de origem. O corpo deve seguir as convenções do README (`## N.`, `### N.M`, `####`, notas `>`, ✅ ⚠️ ⏳).
+2. Rode `npm run sincronizar`: converte as releases da origem para `src/content/releases/<versao>.md` (frontmatter `versao`, `data`, `tema` + corpo igual ao bruto). Só cria/atualiza o que mudou.
+3. Se o script reclamar do cabeçalho (falta versão, tema ou data), a correção é no `.md` de origem. O corpo deve seguir as convenções do README. O formato atual tem só `## 1. Novidades` e `## 2. Correções`, com listas; a versão do banco não entra na release.
 4. Rode `npm run build`. Se falhar, corrija o problema na origem (não no layout) e repita.
 5. Termine com um resumo curto: versão criada, quantidade de seções e itens, e qualquer dúvida de conteúdo.
 
