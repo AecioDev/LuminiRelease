@@ -2,8 +2,8 @@
 titulo: "Clientes e fornecedores"
 ordem: 6
 resumo: "Cadastrar clientes e fornecedores, com contatos, endereços e busca pelo CEP."
-atualizado: 2026-12-27
-versao: "2026.6.7.0"
+atualizado: 2026-12-29
+versao: "2026.7.8.0"
 ---
 
 ## Onde ficam
@@ -82,6 +82,12 @@ Se o CEP não for encontrado ou a consulta estiver fora do ar, a tela só avisa:
 No campo **Cidade/UF**, digite parte do nome e escolha na lista; não precisa usar acentos. Se a cidade não existir, clique no botão **+** ao lado, informe o nome e o estado e clique em **Salvar cidade**. O código IBGE é opcional.
 
 ![Janela Nova cidade, com nome, estado e código IBGE](/wiki-images/clientes-e-fornecedores/cidade-nova.png)
+
+## Quem cadastrou e quem alterou
+
+No fim dos detalhes, o bloco **Registro** mostra quem fez o cadastro e quem fez a última alteração, com data e hora. Quem tem acesso à Auditoria vê também o atalho **Ver histórico**, com tudo o que mudou naquele cadastro.
+
+![Fim dos detalhes do cliente, com o bloco Registro e o atalho Ver histórico](/wiki-images/clientes-e-fornecedores/cliente-registro.png)
 
 ## Editar e excluir
 

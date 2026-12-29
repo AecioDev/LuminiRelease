@@ -2,8 +2,8 @@
 titulo: "Empresas e e-mail do sistema"
 ordem: 4
 resumo: "Cadastro de empresas, certificado digital e configuração do envio de e-mails."
-atualizado: 2026-12-27
-versao: "2026.6.7.0"
+atualizado: 2026-12-29
+versao: "2026.7.8.0"
 ---
 
 ## Empresas
@@ -13,6 +13,12 @@ Em **Empresas** ficam as empresas do sistema. No computador, as empresas vincula
 ![Lista de empresas](/wiki-images/empresas-e-email/empresas-lista.png)
 
 O mesmo usuário pode ter acesso a mais de uma empresa e troca entre elas pelo menu lateral (veja *Primeiros passos*).
+
+### Detalhes e autoria
+
+O ícone do olho abre os detalhes da empresa. No bloco **Registro**, veja quem cadastrou e quem fez a última alteração, com data e hora. Quem tem acesso à Auditoria vê também o atalho **Ver histórico**.
+
+![Gaveta Detalhes da Empresa, com o bloco Registro](/wiki-images/empresas-e-email/empresa-detalhes.png)
 
 ### CNPJ
 

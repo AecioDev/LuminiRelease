@@ -1,9 +1,9 @@
 ---
 titulo: "Navegação e listas"
 ordem: 2
-resumo: "Menu lateral, favoritos, avisos, teclado, busca, filtros e uso no celular."
-atualizado: 2026-12-27
-versao: "2026.6.7.0"
+resumo: "Menu lateral, favoritos, notificações, avisos, teclado, busca, filtros e uso no celular."
+atualizado: 2026-12-29
+versao: "2026.7.8.0"
 ---
 
 ## Layout da tela
@@ -31,9 +31,21 @@ Em telas médias, o cabeçalho mostra só o ícone (o nome aparece ao parar o mo
 
 ![Menu no celular, com o bloco Favoritos no topo e a tela Clientes destacada](/wiki-images/navegacao/menu-celular.png)
 
+## Notificações
+
+O **sininho**, no canto direito do cabeçalho, guarda os avisos que são só seus. O número ao lado dele mostra quantos ainda não foram lidos.
+
+1. Clique no sininho para abrir a lista. Os avisos não lidos ficam destacados.
+2. Clique num aviso para marcá-lo como lido. Se ele tiver relação com uma tela, o sistema já abre essa tela.
+3. Para limpar o contador de uma vez, use **Marcar todas como lidas**.
+
+![Lista de notificações aberta pelo sininho do cabeçalho, ainda sem avisos](/wiki-images/navegacao/notificacoes.png)
+
+Por enquanto, o sistema avisa quando o **e-mail de um usuário cadastrado não pôde ser enviado**. O aviso chega para quem fez o cadastro ou reenviou o convite.
+
 ## Barra de status
 
-No rodapé, uma barra mostra a **versão do sistema** e a **versão do banco de dados** (por exemplo, "Versão 2026.6.7.0 - BD v6"). Clique na versão para abrir as notas dessa release.
+No rodapé, uma barra mostra a **versão do sistema** e a **versão do banco de dados** (por exemplo, "Versão 2026.7.8.0 - BD v7"). Clique na versão para abrir as notas dessa release.
 
 Também aparecem o nome da empresa ativa e uma etiqueta do ambiente (Desenvolvimento, Teste ou Produção). Se o banco estiver atrás do que o sistema exige, um aviso aparece ao lado da versão: avise a equipe técnica.
 
@@ -53,6 +65,10 @@ Em campos de texto longo, como Observação, o Enter continua pulando linha. No 
 Os avisos aparecem no canto superior direito, com uma cor para cada tipo: **Sucesso**, **Erro**, **Atenção** e **Informação**. Quando falta algo num formulário, os campos com problema também ficam destacados, com a explicação logo abaixo.
 
 ![Aviso de erro no canto da tela e campos destacados num formulário](/wiki-images/navegacao/aviso-erro.png)
+
+Se a conexão cair ou o sistema demorar, a tela avisa em vez de ficar esperando.
+
+> **Atenção:** se a demora for ao **salvar**, a gravação pode ter sido concluída. Confira na lista antes de repetir, para não cadastrar duas vezes.
 
 ## Listas, busca e filtros
 

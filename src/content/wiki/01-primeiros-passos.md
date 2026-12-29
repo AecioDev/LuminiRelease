@@ -2,8 +2,8 @@
 titulo: "Primeiros passos"
 ordem: 1
 resumo: "Como entrar no sistema, recuperar a senha e escolher a empresa."
-atualizado: 2026-12-27
-versao: "2026.6.7.0"
+atualizado: 2026-12-29
+versao: "2026.7.8.0"
 ---
 
 ## Entrando no sistema
@@ -14,7 +14,7 @@ Na tela de login, informe o **Usuário ou e-mail** e a **senha**. O campo aceita
 
 Por segurança, se o usuário ou a senha estiverem errados, o sistema mostra sempre a mesma mensagem, sem dizer qual dos dois falhou. Depois de várias tentativas erradas seguidas, o acesso é bloqueado por um tempo.
 
-Se aparecer **"Sistema indisponível no momento"**, o problema não é a sua senha: aguarde alguns minutos e tente de novo. Se continuar, avise a equipe técnica.
+Se aparecer **"Sistema indisponível no momento"**, o problema não é a sua senha: aguarde alguns minutos e tente de novo. Se continuar, avise a equipe técnica. O mesmo vale para o aviso de que o sistema **demorou para responder**.
 
 > **Atenção:** se o seu usuário for desativado, o acesso é bloqueado na hora, mesmo que você já estivesse logado.
 
